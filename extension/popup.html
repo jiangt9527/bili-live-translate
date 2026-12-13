@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>听译 · B 站同传</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="11" fill="#00685f"/>
+    <path d="M7 15v4m5-9v14m5-18v22m5-16v10m5-7v4" fill="none" stroke="#a4f8d0" stroke-linecap="round" stroke-width="2.5"/>
+  </svg>
+  <strong>听译</strong><span id="status" role="status">未启动</span>
+</header>
+<main>
+  <small>千问实时同传</small>
+  <h1>英语 <span>⟶</span> 中文</h1>
+  <label for="original">视频原声 <output id="orig"></output></label>
+  <input id="original" type="range" min="0" max="100" aria-label="视频原声">
+  <label for="voice">中文译音 <output id="dub"></output></label>
+  <input id="voice" type="range" min="0" max="100" aria-label="中文译音">
+  <label class="check">显示中文字幕<input id="subtitles" type="checkbox"></label>
+</main>
+<p id="error" role="alert"></p>
+<button id="toggle" disabled>开始同传</button>
+<footer>启动后，当前标签页的全部音频将发送至阿里云百炼，按账户规则计费。请先运行 start.cmd。</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

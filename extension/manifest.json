@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "听译 · B 站同传",
+  "description": "用千问实时翻译 B 站网页视频，播放中文译音并显示中文字幕。",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvuOhSEMdkFNEOTcBMQTNBDZ65CCavf4k9jluxxJsOmH1e1n5SifPxl6zrA77EDuqbcGkBrnqSjYQf43tsImYWwTo8374aTa5C2Np5NgqVoEtJWGVgJ/JmgL9lqaNN25Xg6h3q2j37btqrzClLPePNcc2LnIIjm8ZwL/6W/66ehpFEI7dx4i2tVFe23Qiu4Nr2NzotGNCvL26nV8M9DJQniqJBKV7V8Yt7gwH67oR0AHdkMRnqJCsRI38WTyu68Z3Bz7zCtInjE5T101hBhw0c7JVWFd1cOOFG7kwo0dz4gcyvahj4JNoFeCTYGW8Wxr+/42T9izmMVFJnJAHGKIR9QIDAQAB",
+  "permissions": ["activeTab","scripting","offscreen","tabCapture","storage"],
+  "background": {"service_worker":"worker.js","type":"module"},
+  "action": {"default_title":"听译 · B 站同传", "default_popup":"popup.html"},
+  "content_security_policy": {
+    "extension_pages":"script-src 'self'; object-src 'none'; connect-src 'self' ws://127.0.0.1:17652"
+  }
+}
