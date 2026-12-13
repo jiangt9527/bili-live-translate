@@ -1,0 +1,40 @@
+name: Publish v0.1.0
+on:
+  push:
+    branches: [release/v0.1.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'jiangt9527/bili-live-translate' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TARGET: a23e662fad64a5385cc66d8ab8070fe1e8242300
+    steps:
+      - name: Package the verified revision
+        run: |
+          git init -q
+          git fetch --depth=1 https://github.com/jiangt9527/bili-live-translate.git "$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$TARGET"
+          git archive --format=zip -o bili-live-translate-v0.1.0.zip "$TARGET" -- README.md start.cmd package.json package-lock.json relay.js extension
+          unzip -t bili-live-translate-v0.1.0.zip
+          cat > release.md <<'NOTES'
+          在 B 站播放英文视频时，可实时收听中文译音、查看中文字幕。原声和译音可分别调节，关闭扩展弹窗后仍可收听。
+          
+          ### Windows 11 快速开始
+          
+          1. 安装 Node.js 22 或 24 和 Chrome 116 及以上版本，准备同一地域的阿里云百炼业务空间 ID 和 API Key。
+          2. 下载并解压 `bili-live-translate-v0.1.0.zip`，双击 `start.cmd`，按提示输入配置并保持窗口开启。首次启动需要联网安装依赖。
+          3. 打开 `chrome://extensions/`，开启开发者模式，点击「加载已解压的扩展程序」，选择 `extension` 子目录。
+          4. 在 B 站打开有声英文视频，点击「听译 → 开始同传」。
+          
+          当前一次支持一个标签页。开启同传后，当前标签页的音频会经本机服务发送至阿里云，可能产生费用。请先确认已开通模型权限。详见 [配置说明与使用限制](https://github.com/jiangt9527/bili-live-translate/blob/v0.1.0/README.md)。
+          NOTES
+      - name: Publish release and Windows package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 bili-live-translate-v0.1.0.zip \
+            --repo jiangt9527/bili-live-translate --target "$TARGET" \
+            --title '听译 · B 站同传 v0.1.0' --notes-file release.md
